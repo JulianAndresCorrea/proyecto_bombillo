@@ -1,0 +1,747 @@
+/* ================================================================
+   PROYECTO BOMBILLO - ESTILOS CSS
+   ================================================================
+   
+   Este archivo contiene todos los estilos para el Proyecto Bombillo,
+   incluyendo:
+   - Variables CSS para temas día/noche
+   - Reset y estilos base
+   - Componentes (bombilla, botones)
+   - Animaciones
+   - Media queries para responsividad
+   
+   Actualizado: 6 de Febrero, 2026
+   ================================================================ */
+
+/* ================================================================
+   SECCIÓN 1: VARIABLES CSS Y COLORES
+   ================================================================ */
+
+:root {
+    /* TEMA DÍA (por defecto) */
+    
+    /* Colores de fondo y texto */
+    --bg-color: #f5f5f5;
+    --text-color: #333333;
+    --border-color: #dddddd;
+    
+    /* Colores de la bombilla */
+    --bulb-off-color: #cccccc;          /* Gris apagada */
+    --bulb-on-color: #FFD700;           /* Amarillo dorado encendida */
+    --bulb-gradient-light: #FFED4E;     /* Amarillo más claro para gradiente */
+    --bulb-glow: rgba(255, 215, 0, 0.6); /* Brillo amarillo */
+    --bulb-border: #999999;             /* Borde bombilla */
+    
+    /* Colores de botones */
+    --button-on-bg: #4CAF50;            /* Verde encender */
+    --button-on-hover: #45a049;         /* Verde más oscuro */
+    --button-off-bg: #f44336;           /* Rojo apagar */
+    --button-off-hover: #da190b;        /* Rojo más oscuro */
+    --button-text: #ffffff;             /* Texto blanco */
+    
+    /* Otros colores */
+    --theme-btn-bg: #e0e0e0;            /* Botón tema */
+    --header-bg: #ffffff;               /* Fondo encabezado */
+    
+    /* Tamaños y espaciados */
+    --main-padding: 40px 20px;
+    --button-padding: 12px 30px;
+}
+
+/* TEMA NOCHE - Cuando html tiene clase dark-mode */
+html.dark-mode {
+    --bg-color: #1a1a1a;
+    --text-color: #e0e0e0;
+    --border-color: #444444;
+    
+    --bulb-off-color: #404040;          /* Gris más oscuro */
+    --bulb-on-color: #FFA500;           /* Naranja encendida */
+    --bulb-gradient-light: #FFB84D;     /* Naranja más claro */
+    --bulb-glow: rgba(255, 165, 0, 0.8); /* Brillo naranja */
+    --bulb-border: #666666;
+    
+    --button-on-bg: #2E7D32;            /* Verde más oscuro */
+    --button-on-hover: #1b5e20;
+    --button-off-bg: #c62828;           /* Rojo más oscuro */
+    --button-off-hover: #880e4f;
+    
+    --theme-btn-bg: #333333;
+    --header-bg: #242424;
+}
+
+/* ================================================================
+   SECCIÓN 2: RESET Y ESTILOS BASE
+   ================================================================ */
+
+/* Reset universal */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Estilos del cuerpo principal */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Asegurar que main se expanda */
+main {
+    flex: 1;
+}
+
+/* Enlaces por defecto */
+a {
+    color: var(--button-on-bg);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--button-on-hover);
+}
+
+/* ================================================================
+   SECCIÓN 3: ENCABEZADO Y BOTÓN DE TEMA
+   ================================================================ */
+
+.header {
+    background-color: var(--header-bg);
+    padding: 20px 30px;
+    border-bottom: 2px solid var(--border-color);
+    display: flex;
+    justify-content: flex-end;
+    transition: background-color 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Botón para cambiar tema */
+.theme-btn {
+    background-color: var(--theme-btn-bg);
+    border: 2px solid var(--border-color);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.theme-btn:hover {
+    transform: scale(1.1) rotate(20deg);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.theme-btn:active {
+    transform: scale(0.95);
+}
+
+/* ================================================================
+   SECCIÓN 4: CONTENEDOR PRINCIPAL
+   ================================================================ */
+
+.main-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--main-padding);
+    gap: 40px;
+}
+
+/* Título */
+.title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--text-color);
+    margin-bottom: 20px;
+    animation: slideDown 0.6s ease-out;
+}
+
+/* ================================================================
+   SECCIÓN 5: CONTENEDOR DE BOMBILLA
+   ================================================================ */
+
+.bulb-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 200px;
+}
+
+/* LA BOMBILLA - Elemento principal (Botón) */
+.bulb {
+    /* Dimensiones */
+    width: 150px;
+    height: 180px;
+    
+    /* Estilo de botón */
+    background-color: transparent;
+    border: none;
+    
+    /* Interacción */
+    cursor: pointer;
+    
+    /* Transiciones suaves */
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    
+    /* Sin bordes de botón */
+    outline: none;
+    
+    /* Centrado del contenido interno */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    
+    /* Animación de entrada */
+    animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* SVG dentro del botón */
+.bulb-svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.15));
+    transition: filter 0.3s ease;
+}
+
+/* El vidrio de la bombilla */
+.bulb-glass {
+    fill: var(--bulb-off-color);
+    stroke: var(--bulb-border);
+    stroke-width: 2.5;
+    transition: fill 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* El brillo interno */
+.bulb-shine {
+    fill: rgba(255, 255, 255, 0.6);
+    transition: opacity 0.4s ease;
+}
+
+/* El filamento */
+.filament {
+    transition: opacity 0.4s ease;
+}
+
+/* El casquillo de metal */
+.bulb-socket {
+    fill: #c9a961;
+    stroke: #997a43;
+    stroke-width: 1;
+}
+
+/* La base de contacto */
+.bulb-base {
+    fill: #a0826d;
+    stroke: #7a6b5f;
+    stroke-width: 0.5;
+}
+
+/* Alambres de conexión */
+.bulb-wire {
+    stroke-width: 1.5;
+}
+
+/* ESTADO: Bombilla APAGADA */
+.bulb.off {
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.15));
+}
+
+.bulb.off:hover {
+    transform: scale(1.08);
+    filter: drop-shadow(0 4px 15px rgba(0, 0, 0, 0.2));
+}
+
+.bulb.off:active {
+    transform: scale(0.95);
+}
+
+.bulb.off .bulb-glass {
+    fill: var(--bulb-off-color);
+    stroke: var(--bulb-border);
+}
+
+.bulb.off .bulb-shine {
+    opacity: 0;
+}
+
+.bulb.off .filament {
+    opacity: 0;
+}
+
+/* ESTADO: Bombilla ENCENDIDA */
+.bulb.on {
+    filter: drop-shadow(0 0 30px var(--bulb-glow)),
+            drop-shadow(0 4px 15px rgba(0, 0, 0, 0.2));
+    animation: glowPulse 1.5s ease-in-out infinite;
+}
+
+.bulb.on:hover {
+    filter: drop-shadow(0 0 40px var(--bulb-glow)),
+            drop-shadow(0 0 50px var(--bulb-glow)),
+            drop-shadow(0 4px 15px rgba(0, 0, 0, 0.2));
+    transform: scale(1.1);
+}
+
+.bulb.on .bulb-glass {
+    fill: var(--bulb-on-color);
+    stroke: var(--bulb-border);
+}
+
+.bulb.on .bulb-shine {
+    opacity: 1;
+    animation: shine 1.5s ease-in-out infinite;
+    fill: rgba(255, 255, 255, 0.7);
+}
+
+.bulb.on .filament {
+    opacity: 1;
+    animation: filamentGlow 1.5s ease-in-out infinite,
+               flicker 0.15s ease-in-out;
+}
+
+/* ================================================================
+   SECCIÓN 6: INDICADOR DE ESTADO
+   ================================================================ */
+
+.status-container {
+    text-align: center;
+    min-height: 30px;
+}
+
+.status-text {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--text-color);
+    opacity: 0.8;
+    transition: all 0.3s ease;
+}
+
+.status-text.on {
+    color: var(--bulb-on-color);
+    font-weight: 600;
+    opacity: 1;
+}
+
+.status-text.off {
+    color: var(--text-color);
+    opacity: 0.8;
+}
+
+/* ================================================================
+   SECCIÓN 7: BOTONES DE CONTROL
+   ================================================================ */
+
+.controls {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+}
+
+/* Estilos base de botones */
+.btn {
+    padding: var(--button-padding);
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    color: var(--button-text);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    outline: none;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Botón Encender */
+.btn-on {
+    background-color: var(--button-on-bg);
+}
+
+.btn-on:hover {
+    background-color: var(--button-on-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+}
+
+.btn-on:active {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 10px rgba(76, 175, 80, 0.3);
+}
+
+/* Botón Apagar */
+.btn-off {
+    background-color: var(--button-off-bg);
+}
+
+.btn-off:hover {
+    background-color: var(--button-off-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(244, 67, 54, 0.4);
+}
+
+.btn-off:active {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 10px rgba(244, 67, 54, 0.3);
+}
+
+/* Efecto ondulante (ripple) en botones */
+.btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn:active::after {
+    width: 300px;
+    height: 300px;
+}
+
+/* ================================================================
+   SECCIÓN 8: FOOTER
+   ================================================================ */
+
+.footer {
+    background-color: var(--header-bg);
+    padding: 20px;
+    text-align: center;
+    border-top: 2px solid var(--border-color);
+    color: var(--text-color);
+    opacity: 0.7;
+    transition: background-color 0.3s ease;
+    margin-top: 40px;
+}
+
+.footer small {
+    font-size: 0.9rem;
+}
+
+/* ================================================================
+   SECCIÓN 9: ANIMACIONES
+   ================================================================ */
+
+/* Animación de pulso de brillo para bombilla encendida (SVG) */
+@keyframes glowPulse {
+    0%, 100% {
+        filter: drop-shadow(0 0 30px var(--bulb-glow)),
+                drop-shadow(0 4px 15px rgba(0, 0, 0, 0.2));
+    }
+    50% {
+        filter: drop-shadow(0 0 50px var(--bulb-glow)),
+                drop-shadow(0 0 70px var(--bulb-glow)),
+                drop-shadow(0 4px 15px rgba(0, 0, 0, 0.2));
+    }
+}
+
+/* Animación de brillo del cristal */
+@keyframes shine {
+    0%, 100% {
+        opacity: 0.6;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Animación del filamento */
+@keyframes filamentGlow {
+    0%, 100% {
+        opacity: 0.8;
+        stroke-width: 1.5;
+    }
+    50% {
+        opacity: 1;
+        stroke-width: 2;
+    }
+}
+
+/* Animación de parpadeo rápido (al encender) */
+@keyframes flicker {
+    0%, 100% {
+        opacity: 1;
+    }
+    20% {
+        opacity: 0.9;
+    }
+    40% {
+        opacity: 1;
+    }
+    60% {
+        opacity: 0.95;
+    }
+    80% {
+        opacity: 1;
+    }
+}
+
+/* Animación de brillo para bombilla encendida (LEGACY - Mantener compatibilidad) */
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 40px var(--bulb-glow),
+                    inset 0 2px 4px rgba(255, 255, 255, 0.4),
+                    0 0 60px var(--bulb-glow);
+    }
+    50% {
+        box-shadow: 0 0 60px var(--bulb-glow),
+                    inset 0 2px 8px rgba(255, 255, 255, 0.5),
+                    0 0 80px var(--bulb-glow);
+    }
+}
+
+/* Animación de entrada - Pop In */
+@keyframes popIn {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Animación de slide down para el título */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animación de fade in */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* ================================================================
+   SECCIÓN 10: MEDIA QUERIES - RESPONSIVIDAD
+   ================================================================ */
+
+/* --------- DISPOSITIVOS MÓVILES (320px - 767px) --------- */
+@media (max-width: 767px) {
+    .main-container {
+        padding: 30px 15px;
+        gap: 25px;
+    }
+
+    .title {
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+    }
+
+    /* Bombilla más pequeña en móvil */
+    .bulb {
+        width: 120px;
+        height: 145px;
+        border: none;
+    }
+
+    .bulb-container {
+        min-height: 150px;
+    }
+
+    /* Botones apilados en móvil */
+    .controls {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .btn {
+        width: 100%;
+        padding: 10px 20px;
+        font-size: 1rem;
+        letter-spacing: 0.5px;
+    }
+
+    .header {
+        padding: 15px 20px;
+    }
+
+    .theme-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 20px;
+    }
+
+    .status-text {
+        font-size: 1rem;
+    }
+}
+
+/* --------- TABLETS (768px - 1024px) --------- */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .main-container {
+        padding: 35px 25px;
+        gap: 35px;
+    }
+
+    .title {
+        font-size: 2.2rem;
+        margin-bottom: 15px;
+    }
+
+    /* Bombilla tamaño intermedio */
+    .bulb {
+        width: 140px;
+        height: 170px;
+    }
+
+    .bulb-container {
+        min-height: 180px;
+    }
+
+    /* Botones lado a lado en tablet */
+    .controls {
+        gap: 20px;
+        max-width: 400px;
+    }
+
+    .btn {
+        padding: 11px 28px;
+        font-size: 1rem;
+    }
+
+    .status-text {
+        font-size: 1.05rem;
+    }
+}
+
+/* --------- DESKTOP (1025px y más) --------- */
+@media (min-width: 1025px) {
+    .main-container {
+        padding: 40px 30px;
+        gap: 40px;
+    }
+
+    .title {
+        font-size: 2.8rem;
+    }
+
+    /* Bombilla grande en desktop */
+    .bulb {
+        width: 150px;
+        height: 180px;
+        border: none;
+    }
+
+    .bulb-container {
+        min-height: 220px;
+    }
+
+    .bulb:hover {
+        transform: scale(1.08);
+    }
+
+    .bulb.on:hover {
+        filter: drop-shadow(0 0 40px var(--bulb-glow)),
+                drop-shadow(0 0 50px var(--bulb-glow)),
+                drop-shadow(0 4px 15px rgba(0, 0, 0, 0.2));
+    }
+
+    /* Botones con espaciado en desktop */
+    .controls {
+        gap: 30px;
+    }
+
+    .btn {
+        padding: var(--button-padding);
+        font-size: 1.15rem;
+        min-width: 180px;
+    }
+
+    .btn:hover {
+        transform: translateY(-5px);
+    }
+
+    .status-text {
+        font-size: 1.2rem;
+    }
+}
+
+/* ================================================================
+   SECCIÓN 11: ACCESIBILIDAD
+   ================================================================ */
+
+/* Focus visible para navegación por teclado */
+button:focus-visible {
+    outline: 3px solid var(--button-on-bg);
+    outline-offset: 2px;
+}
+
+html.dark-mode button:focus-visible {
+    outline-color: var(--bulb-on-color);
+}
+
+/* Reducir animaciones para usuarios que prefieren movimiento mínimo */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ================================================================
+   SECCIÓN 12: IMPRESIÓN
+   ================================================================ */
+
+@media print {
+    .header,
+    .controls,
+    .footer,
+    .theme-btn {
+        display: none;
+    }
+
+    body {
+        background-color: white;
+        color: black;
+    }
+
+    .bulb {
+        border: 2px solid black;
+    }
+}
+
+/* ================================================================
+   FIN DEL ARCHIVO CSS
+   ================================================================ */

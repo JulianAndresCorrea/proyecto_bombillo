@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Meta información y configuración -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Proyecto Bombillo - Control interactivo de bombilla con tema día/noche">
+    <meta name="author" content="Proyecto Educativo">
+    
+    <!-- Título de la página -->
+    <title>💡 Bombillo - Control Interactivo</title>
+    
+    <!-- Vinculación de estilos CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- ============================================
+         ENCABEZADO CON BOTÓN DE TEMA
+         ============================================ -->
+    <header class="header">
+        <button id="themeToggle" class="theme-btn" aria-label="Cambiar tema" title="Cambiar entre tema día y noche">
+            ☀️
+        </button>
+    </header>
+
+    <!-- ============================================
+         CONTENIDO PRINCIPAL
+         ============================================ -->
+    <main class="main-container">
+        
+        <!-- Título del sitio -->
+        <h1 class="title">💡 Bombillo Interactivo</h1>
+        
+        <!-- Contenedor de la bombilla -->
+        <div class="bulb-container">
+            <!-- La bombilla: SVG estilo caricatura -->
+            <button class="bulb off" id="bulbElement" aria-label="Bombilla" title="Haz clic o usa los botones de abajo">
+                <!-- SVG de bombilla estilo caricatura -->
+                <svg class="bulb-svg" viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Definir gradientes y estilos -->
+                    <defs>
+                        <radialGradient id="bulbGradient" cx="40%" cy="40%">
+                            <stop offset="0%" style="stop-color: var(--bulb-gradient-light); stop-opacity: 1" />
+                            <stop offset="100%" style="stop-color: var(--bulb-on-color); stop-opacity: 1" />
+                        </radialGradient>
+                        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                            <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                            <feMerge>
+                                <feMergeNode in="coloredBlur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
+
+                    <!-- El vidrio de la bombilla (bulbo redondo) -->
+                    <circle class="bulb-glass" cx="50" cy="45" r="32" />
+
+                    <!-- Brillo interno (solo visible cuando está encendida) -->
+                    <circle class="bulb-shine" cx="38" cy="32" r="12" opacity="0" />
+
+                    <!-- Filamento (solo visible cuando está encendida) -->
+                    <g class="filament" opacity="0">
+                        <path d="M 45 35 Q 48 38 45 41 Q 42 38 45 35" stroke="var(--bulb-on-color)" stroke-width="1.5" fill="none" stroke-linecap="round" />
+                        <path d="M 55 35 Q 58 38 55 41 Q 52 38 55 35" stroke="var(--bulb-on-color)" stroke-width="1.5" fill="none" stroke-linecap="round" />
+                    </g>
+
+                    <!-- El casquillo de metal (rosca) -->
+                    <rect class="bulb-socket" x="40" y="75" width="20" height="8" rx="2" />
+                    
+                    <!-- Ranuras del casquillo -->
+                    <line x1="43" y1="75" x2="43" y2="83" stroke="var(--bulb-border)" stroke-width="0.5" opacity="0.6" />
+                    <line x1="50" y1="75" x2="50" y2="83" stroke="var(--bulb-border)" stroke-width="0.5" opacity="0.6" />
+                    <line x1="57" y1="75" x2="57" y2="83" stroke="var(--bulb-border)" stroke-width="0.5" opacity="0.6" />
+
+                    <!-- La base de contacto (parte inferior del casquillo) -->
+                    <ellipse class="bulb-base" cx="50" cy="87" rx="10" ry="3" />
+
+                    <!-- Conexión de alambre derecho -->
+                    <path class="bulb-wire" d="M 58 83 L 65 110" stroke="var(--bulb-border)" stroke-width="1.5" fill="none" stroke-linecap="round" />
+
+                    <!-- Conexión de alambre izquierdo -->
+                    <path class="bulb-wire" d="M 42 83 L 35 110" stroke="var(--bulb-border)" stroke-width="1.5" fill="none" stroke-linecap="round" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Indicador de estado (mostrar si está encendida o apagada) -->
+        <div class="status-container">
+            <p id="statusText" class="status-text">Estado: Apagada</p>
+        </div>
+
+        <!-- Contenedor de botones de control -->
+        <div class="controls">
+            <!-- Botón para encender -->
+            <button id="btnEncender" class="btn btn-on" aria-label="Encender la bombilla">
+                ✓ Encender
+            </button>
+            
+            <!-- Botón para apagar -->
+            <button id="btnApagar" class="btn btn-off" aria-label="Apagar la bombilla">
+                ✕ Apagar
+            </button>
+        </div>
+
+    </main>
+
+    <!-- ============================================
+         FOOTER (INFORMACIÓN)
+         ============================================ -->
+    <footer class="footer">
+        <p><small>Proyecto Bombillo v1.0.0 | Desarrollado con HTML5, CSS3 y JavaScript Vanilla</small></p>
+    </footer>
+
+    <!-- ============================================
+         SCRIPT DE JAVASCRIPT
+         ============================================ -->
+    <script src="script.js"></script>
+</body>
+</html>
